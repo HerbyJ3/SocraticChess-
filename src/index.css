@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #312e2b;
+  color: #e5e0db;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+}
+
+/* Custom scrollbar for move log */
+.move-log-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.move-log-scroll::-webkit-scrollbar-track {
+  background: #1e1c1a;
+}
+.move-log-scroll::-webkit-scrollbar-thumb {
+  background: #4a4744;
+  border-radius: 3px;
+}
+.move-log-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6b6866;
+}
+
+/* Streaming text cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-cursor::after {
+  content: '▋';
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+  font-size: 0.85em;
+}
+
+/* Board highlight for last move */
+.highlight-square {
+  background: rgba(255, 255, 0, 0.35) !important;
+}
+
+/* Modal backdrop */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-backdrop {
+  animation: fadeIn 0.15s ease-out;
+}
+.modal-card {
+  animation: slideUp 0.2s ease-out;
+}
